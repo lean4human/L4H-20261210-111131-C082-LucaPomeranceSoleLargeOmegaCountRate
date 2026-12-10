@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The positive integer 1 has no prime divisors. For a prime power with positive exponent the distinct-factor count is one.",
+      "clause": "distinct-prime-divisors",
+      "conclusion": "A prime dividing n contributes once to omega regardless of the exponent with which it divides n.",
+      "definitions": "ArithmeticFunction.cardDistinctFactors returns the number of distinct prime divisors. The real cast preserves this integer count.",
+      "dependencies": "The target uses Mathlib arithmetic functions and the natural-to-real cast to form the threshold comparison.",
+      "hypotheses": "The positive-integer domain is enforced by the lower endpoint 1 of Finset.Icc, which also excludes zero.",
+      "nonvacuity": "The arithmetic function is defined for every natural candidate, including the initial positive integer 1.",
+      "quantifiers": "For each positive integer n in the finite counting interval, omega is evaluated at that n and compared with the real threshold.",
+      "scope_and_credit": "The definition of omega comes from §2, p. 2 of the Luca–Pomerance–Solé corrigendum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lean totalizes log and division at exceptional inputs. All cutoffs at most exp(1) lie outside the eventual range under review.",
+      "clause": "real-cutoff-and-scale",
+      "conclusion": "The same scale appears in the membership condition and in the denominator of the normalized log count.",
+      "definitions": "lpsCountingScale is the natural logarithm of x divided by the natural logarithm of that logarithm.",
+      "dependencies": "Real.log and real division come from Mathlib. The filter atTop provides eventual restriction to the ray.",
+      "hypotheses": "For x greater than exp(1) the iterated logarithm is positive. This domain condition holds eventually at atTop.",
+      "nonvacuity": "The cutoff domain contains a ray and the scale is positive throughout it, so the normalization is well-defined there.",
+      "quantifiers": "The scale is evaluated at a real cutoff x and the limit uses x tending to positive infinity through real values.",
+      "scope_and_credit": "The iterated-log convention and y are the definitions on p. 2, §2 of the corrigendum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An integer cutoff x is included in the candidate range. An exact tie omega(n) = y(x) is excluded.",
+      "clause": "strict-positive-tail",
+      "conclusion": "The comparison y(x) < omega(n) in Lean preserves the manuscript condition omega(n) > y(x).",
+      "definitions": "At the shift zero used by the target, the threshold reduces mathematically to y(x). The finset cardinality counts exactly its eligible members.",
+      "dependencies": "The count uses Mathlib Finset.Icc, filter and card with a real inequality after casting the natural factor count.",
+      "hypotheses": "A candidate must satisfy both inclusive range endpoints and the strict real comparison with its distinct-factor count.",
+      "nonvacuity": "The lower estimate from p. 3 provides positive eventual cardinality for the shift-zero tail.",
+      "quantifiers": "For every real cutoff in the eventual range, the finite set is filtered over all positive integers at most x.",
+      "scope_and_credit": "This is S(x) from p. 3, §3, paragraph 1, at the original threshold. Paragraph 2 considers a separately shifted threshold.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The floor stays at the lower integer for a nonintegral cutoff and preserves the inclusive endpoint at an integer cutoff.",
+      "clause": "inclusive-floor-range",
+      "conclusion": "For a positive integer n, n at most the floor of x is equivalent to n at most the real cutoff x.",
+      "definitions": "On this positive real ray the natural floor agrees with the ordinary integer floor after casting to the reals.",
+      "dependencies": "Mathlib supplies the natural floor and closed finset interval. Casting its natural members to positive integers preserves the range.",
+      "hypotheses": "The selected natural n still has to pass the separate strict comparison in the finset filter.",
+      "nonvacuity": "The interval contains the positive integer 1 on the whole ray. Eventual nonemptiness of its filtered part follows from the source lower bound.",
+      "quantifiers": "For each real x greater than exp(1), the candidate finite interval starts at one and ends at the natural floor of x.",
+      "scope_and_credit": "The README makes the integer-cutoff convention explicit for the real bound n ≤ x in §3 of the corrigendum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoint s = 1 does not lie in Set.Ioi 1, which avoids the zero sine value there.",
+      "clause": "rankin-infimum",
+      "conclusion": "The rate is the real infimum of the same values as in the manuscript and is independent of the cutoff x.",
+      "definitions": "lpsRankinRate at shift zero is s times one minus the natural log of s sin(pi/s)/pi. The set image feeds sInf.",
+      "dependencies": "The expression uses Mathlib real sine, natural log, pi, Set.Ioi, set image and real sInf.",
+      "hypotheses": "For s greater than 1, pi/s lies strictly between zero and pi. The sine and the log argument are positive.",
+      "nonvacuity": "The image is nonempty since s = 2 is eligible. For t = pi/s, sin(t) ≤ t implies the log argument is at most one and every rate value exceeds one.",
+      "quantifiers": "The infimum runs over every real s strictly greater than 1. The rate uses the fixed shift zero.",
+      "scope_and_credit": "TrureTuring supplies the explicit constant for the §3 rate question. The corrigendum gives comparison bounds and leaves the constant unspecified.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A small cutoff can have zero count. Lean assigns log zero a value, and all such cutoffs lie outside some eventual ray.",
+      "clause": "eventual-positive-count",
+      "conclusion": "For large x the quantity in the source lower bound is exp((1+o(1))y) and gives at least one eligible integer.",
+      "definitions": "The logarithm is applied to the natural cardinality coerced to the reals, so positivity of the card makes its ordinary real logarithm meaningful.",
+      "dependencies": "The target uses totalized Mathlib Real.log. The positivity evidence is the p. 3 source estimate and also appears in Asymptotic.result.",
+      "hypotheses": "The lower-bound paragraph counts eligible multiples of the product of the first floor(y) plus one primes.",
+      "nonvacuity": "The explicit lower estimate guarantees a genuinely positive and growing tail on the scale where the limit is asserted.",
+      "quantifiers": "The source lower bound gives positivity for every sufficiently large real x, which is the eventual quantifier of the target filter.",
+      "scope_and_credit": "The nonemptiness justification belongs to the corrigendum lower bound. The exact limiting coefficient is the TrureTuring result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Totalizing Lean functions at small or exceptional x does not affect convergence as x tends to positive infinity.",
+      "clause": "two-sided-rate",
+      "conclusion": "The conclusion is an equality of the full real limit to the stated infimum, yielding a sharp rate with both an upper and a lower exponent.",
+      "definitions": "The normalization takes the natural log of the shift-zero tail cardinality and divides by lpsCountingScale at the same real cutoff.",
+      "dependencies": "The proposition uses Mathlib Tendsto and the neighborhood filter. The separate solution cites Asymptotic.result from the fixed TrureTuring revision.",
+      "hypotheses": "Tendsto atTop supplies the eventual cutoff, where both the count and the scale are positive. The proposition has no additional assumptions.",
+      "nonvacuity": "The source provides eventual positivity of the count and of the scale, so the normalized logarithms on the ray are ordinary real values.",
+      "quantifiers": "For every real tolerance epsilon greater than zero, all sufficiently large real x have normalized log count within epsilon of the stated constant.",
+      "scope_and_credit": "Page 3, §3 asks how sharp the bound for this tail is. The precise limit and its value are credited to TrureTuring.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e785a5153bd659e8addc3bbda43c34349ae45d9b58048e1183ae8b95b9e4c2a2",
+  "repository": "lean4human/L4H-20261210-111131-C082-LucaPomeranceSoleLargeOmegaCountRate",
+  "reviewer_operation": "site-review-MaterYsyMwujyjzvrREG9kdEIFLozipRCLvvlb_Yk0Q",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I compared the complete problem-bearing portions of the frozen README with the fixed corrigendum and Target.lean. The clauses account for distinct prime divisors, the real cutoff and natural iterated-log scale, the exact integer interval and strict threshold, the infimum and its domain, eventual positivity, and the full two-sided limit. Page 3, §3 supplies the question and comparison bounds. The explicit constant and proof come from the separately cited TrureTuring result. The second paragraph’s stronger threshold and the two exceptional-set improvements have separate source coordinates.",
+  "source_digest": "0fd7f94de14c9ec80a93aac21a2d36280a74b032ce78c6cbbfd7060c9b79e64a",
+  "target_id": "proposition"
+}
