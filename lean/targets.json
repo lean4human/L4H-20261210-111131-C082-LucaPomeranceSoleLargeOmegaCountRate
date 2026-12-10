@@ -24,6 +24,30 @@
           "value": "这个极限给出 $\\#S(x)=\\exp((C_0+o(1))y(x))$，确定了 $\\log\\#S(x)$ 主项的系数。"
         }
       },
+      "review": {
+        "boundary_cases": "Both finite interval endpoints are included. A tie at y is excluded, s = 1 is excluded, and the eventual cutoff above exp(1) removes any effect of totalized log or division at small inputs.",
+        "correspondence": {
+          "conclusion": "The normalized logarithm of the shift-zero tail cardinality tends to C0 as the real cutoff tends to positive infinity, where C0 is the specified Rankin infimum.",
+          "correspondence": "The natural floor represents n ≤ x exactly for positive integers on the cutoff ray. Among those integers, Lean retains y(x) < omega(n). The logarithm, scale, real limit and infimum agree with the frozen formulas.",
+          "definitions": "The frozen README uses distinct prime factors, the natural logarithm, the closed positive-integer counting range, and a real infimum. The target supplies the corresponding finite-cardinality and real-valued definitions.",
+          "hypotheses": "Use a real cutoff eventually past exp(1). A counted candidate is a positive integer at most that cutoff with distinct prime count strictly greater than y. The infimum ranges over real s greater than 1.",
+          "reviewer": "site-review-MaterYsyMwujyjzvrREG9kdEIFLozipRCLvvlb_Yk0Q",
+          "scope": "This registration answers the original threshold question in §3, paragraph 1. The exact constant belongs to the TrureTuring resolution. The stronger cutoff and counts of Robin and Lagarias exceptions are separate questions.",
+          "source_statement": "The source is the four-page 2025 corrigendum, §3, p. 3, paragraph 1, “How good is this estimate?” Section 2, p. 2 defines omega and the iterated-log scale."
+        },
+        "dependencies": "The target imports Mathlib to define the count, logs, sine, real infimum and filter limit. The separate proof references the registered fixed TrureTuring theorem Asymptotic.result.",
+        "domains": "The cutoff and infimum parameter are real. The count is finite over positive integers represented by naturals, and its cardinality is cast to the reals before taking the logarithm.",
+        "evidence": {
+          "audit_sha256": "9dbe9354dd40f2024877fff1754c16f3acf6c6b2dac611e4ccfdf130e99bb1b4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e785a5153bd659e8addc3bbda43c34349ae45d9b58048e1183ae8b95b9e4c2a2"
+        },
+        "nonvacuity": "The corrigendum lower bound ensures the shift-zero count is positive on a real ray. There y is positive. The infimum ranges over a nonempty image bounded below, since s = 2 is eligible and 0 < s sin(pi/s)/pi ≤ 1 for s > 1.",
+        "preparer": "site-publication-08e119fd07df72f031b0c0db2cebfb59c1e00cae",
+        "reviewer": "site-review-MaterYsyMwujyjzvrREG9kdEIFLozipRCLvvlb_Yk0Q",
+        "source_sha256": "0fd7f94de14c9ec80a93aac21a2d36280a74b032ce78c6cbbfd7060c9b79e64a",
+        "target_digest": "ef810432ecddc6601bc538890de61eabffe3e91d9094a3d3ee582beafdaedfae"
+      },
       "source": {
         "authors": [
           "Florian Luca",
@@ -36,7 +60,7 @@
         "revision": "08e119fd07df72f031b0c0db2cebfb59c1e00cae",
         "sha256": "0fd7f94de14c9ec80a93aac21a2d36280a74b032ce78c6cbbfd7060c9b79e64a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ef810432ecddc6601bc538890de61eabffe3e91d9094a3d3ee582beafdaedfae"
     }
   }
