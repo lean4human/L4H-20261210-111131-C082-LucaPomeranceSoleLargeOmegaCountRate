@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-111131-C082-LucaPomeranceSoleLargeOmegaCountRate",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\omega(n)$ count the distinct prime divisors of a positive integer $n$. For real $x>e$, put\n$$\ny(x)=\\frac{\\log x}{\\log\\log x},\\qquad\nS(x)=\\{n\\in\\mathbb Z_{\\ge 1}: n\\le x,\\ \\omega(n)>y(x)\\}.\n$$\nDetermine the sharp exponential rate for $\\#S(x)$ asked about in Section 3 of the corrigendum. Show that\n$$\n\\lim_{x\\to+\\infty}\\frac{\\log\\#S(x)}{y(x)}\n=C_0,\\qquad\nC_0=\\inf_{s>1}s\\left(1-\\log\\frac{s\\sin(\\pi/s)}{\\pi}\\right).\n$$",
+          "title": "Luca–Pomerance–Solé’s question on the exponential rate of the large distinct-prime-factor tail",
+          "value": "The limit gives $\\#S(x)=\\exp((C_0+o(1))y(x))$ and identifies the coefficient of the leading term in $\\log\\#S(x)$."
+        },
+        "zh": {
+          "statement": "设 $\\omega(n)$ 为正整数 $n$ 的不同素因子的个数。对实数 $x>e$，令\n$$\ny(x)=\\frac{\\log x}{\\log\\log x},\\qquad\nS(x)=\\{n\\in\\mathbb Z_{\\ge 1}: n\\le x,\\ \\omega(n)>y(x)\\}.\n$$\n勘误第 3 节询问 $\\#S(x)$ 的上界有多精确。求其准确的指数增长率，证明\n$$\n\\lim_{x\\to+\\infty}\\frac{\\log\\#S(x)}{y(x)}\n=C_0,\\qquad\nC_0=\\inf_{s>1}s\\left(1-\\log\\frac{s\\sin(\\pi/s)}{\\pi}\\right).\n$$",
+          "title": "Luca–Pomerance–Solé 关于不同素因子数上尾的指数增长率问题",
+          "value": "这个极限给出 $\\#S(x)=\\exp((C_0+o(1))y(x))$，确定了 $\\log\\#S(x)$ 主项的系数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Florian Luca",
+          "Carl Pomerance",
+          "Patrick Solé"
+        ],
+        "locator": "§3, printed and PDF p. 3, first paragraph, “How good is this estimate?” The definitions of y and ω appear in §2, p. 2.",
+        "path": "README.md",
+        "prior_credit": "Luca, Pomerance and Solé pose the question in §3. The corrigendum bounds $\\#S(x)$ above by $\\exp(O(y))$ using Pomerance (1985), Theorem 6.1, and obtains a lower bound of size $\\exp((1+o(1))y)$ from multiples of the product of the first $\\lfloor y\\rfloor+1$ primes. TrureTuring formulates the explicit rate $C_0$ and proves the two-sided limit in the cited fixed declaration.",
+        "revision": "08e119fd07df72f031b0c0db2cebfb59c1e00cae",
+        "sha256": "0fd7f94de14c9ec80a93aac21a2d36280a74b032ce78c6cbbfd7060c9b79e64a"
+      },
+      "state": "preparing",
+      "target_digest": "ef810432ecddc6601bc538890de61eabffe3e91d9094a3d3ee582beafdaedfae"
+    }
+  }
 }
